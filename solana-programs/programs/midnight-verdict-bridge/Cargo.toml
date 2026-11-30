@@ -1,0 +1,21 @@
+[package]
+name = "midnight-verdict-bridge"
+version = "0.1.0"
+description = "DPO2U Midnight verdict bridge — records sealed TravelRuleGate verdicts from Midnight on Solana (no PII), with M-of-N relayer quorum and a CPI gate for other programs."
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "midnight_verdict_bridge"
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+borsh = "1.5.1"

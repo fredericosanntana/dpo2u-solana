@@ -24,6 +24,8 @@ export const PROGRAM_IDS = {
   pipa_korea_zk_identity: new PublicKey('41JLtHb54P8LMLeSccZM1XR6xr4gxcDbVrNRZVg2hPhR'),
   // -- Sprint E (built 2026-05-04, deploy devnet pendente) --
   hiroshima_ai_process_attestation: new PublicKey('4qPsou8f6QFacbZeW75ZZ1mZiYi5PtxuoRSJLyZZVQqx'),
+  // -- Midnight verdict bridge (Gecko / x402 on Solana, 2026-11-30, devnet pending) --
+  midnight_verdict_bridge: new PublicKey('8yTsEFFpRwq2L8mBoGEdbBaw5wxxhjwaxzZSQXDDWDDc'),
 } as const;
 
 // -- PDA derivers (must match the seeds in the Rust programs) --
