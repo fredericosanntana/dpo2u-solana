@@ -103,7 +103,7 @@ describe('midnight_verdict_bridge — runtime', () => {
     });
   }
 
-  function assertIx(pda: PublicKey, expectedPolicy: Buffer | null) {
+  function assertIx(pda: PublicKey, expectedPolicy: Buffer | null, expectedNetwork: number | null = null) {
     return new TransactionInstruction({
       programId: PID,
       keys: [
@@ -111,6 +111,7 @@ describe('midnight_verdict_bridge — runtime', () => {
         { pubkey: pda, isSigner: false, isWritable: false },
       ],
       data: coder.instruction.encode('assert_pass', {
+        expected_network: expectedNetwork,
         expected_policy_hash: expectedPolicy ? arr(expectedPolicy) : null,
         max_age_secs: null,
       }),
@@ -186,6 +187,15 @@ describe('midnight_verdict_bridge — runtime', () => {
     expect((await send(ctx, [recordIx(ctx.payer.publicKey, args)], [])).result).toBeNull();
     const again = baseArgs('t-dup', { digest: arr(sha('other')) });
     expect((await send(ctx, [recordIx(ctx.payer.publicKey, again)], [])).result).not.toBeNull();
+  }, 60_000);
+
+  it('assert_pass binds to the expected Midnight network', async () => {
+    const ctx = await boot1of1();
+    const args = baseArgs('t-net'); // network 0 = preview
+    expect((await send(ctx, [recordIx(ctx.payer.publicKey, args)], [])).result).toBeNull();
+    const pda = verdictPda(GATE, sha('t-net'));
+    expect((await send(ctx, [assertIx(pda, null, 2)], [])).result, 'preview verdict must fail a mainnet gate').not.toBeNull();
+    expect((await send(ctx, [assertIx(pda, POLICY, 0)], [])).result).toBeNull();
   }, 60_000);
 
   it('assert_pass rejects a policy mismatch', async () => {

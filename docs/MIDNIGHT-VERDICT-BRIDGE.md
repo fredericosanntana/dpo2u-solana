@@ -66,7 +66,7 @@ the Midnight verdict, verified by the existing `dpo2u-compliance-verifier`.
 | `transfer_admin()` | admin + new admin co-sign | hand over to a Squads v4 vault |
 | `record_verdict(VerdictArgs)` | relayer quorum | writes `VerdictRecord` |
 | `revoke_verdict(reason)` | admin | reorg, relayer error, superseded snapshot (PDA kept) |
-| `assert_pass(expected_policy_hash?, max_age_secs?)` | anyone / CPI | Ok only if PASS, not revoked, sanctions snapshot valid, fresh, right rule pack |
+| `assert_pass(expected_network?, expected_policy_hash?, max_age_secs?)` | anyone / CPI | Ok only if PASS, not revoked, sanctions snapshot valid, fresh, right Midnight network and rule pack. Mainnet consumers must pass `expected_network = 2` |
 
 ### `record_verdict` wire format
 

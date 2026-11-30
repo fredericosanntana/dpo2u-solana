@@ -236,10 +236,14 @@ pub mod midnight_verdict_bridge {
 
     /// CPI gate: succeeds only if the verdict is PASS, not revoked, the
     /// sanctions snapshot is still valid, it is fresh enough, and (optionally)
-    /// it was produced under the expected rule pack. Other programs call this
-    /// before releasing funds; off-chain callers can simulate it.
+    /// it came from the expected Midnight network and rule pack. Other
+    /// programs call this before releasing funds; off-chain callers can
+    /// simulate it. A mainnet consumer should always pass
+    /// `expected_network = Some(NETWORK_MAINNET)` so preview/preprod verdicts
+    /// are rejected.
     pub fn assert_pass(
         ctx: Context<AssertPass>,
+        expected_network: Option<u8>,
         expected_policy_hash: Option<[u8; 32]>,
         max_age_secs: Option<i64>,
     ) -> Result<()> {
@@ -260,6 +264,9 @@ pub mod midnight_verdict_bridge {
             now.saturating_sub(rec.recorded_at) <= max_age,
             BridgeErr::VerdictTooOld
         );
+        if let Some(n) = expected_network {
+            require!(n == rec.network, BridgeErr::NetworkMismatch);
+        }
         if let Some(p) = expected_policy_hash {
             require!(p == rec.policy_hash, BridgeErr::PolicyMismatch);
         }
@@ -524,4 +531,6 @@ pub enum BridgeErr {
     VerdictTooOld,
     #[msg("verdict was produced under a different rule pack")]
     PolicyMismatch,
+    #[msg("verdict comes from a different Midnight network")]
+    NetworkMismatch,
 }
