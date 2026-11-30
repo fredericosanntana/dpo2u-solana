@@ -150,6 +150,7 @@ jobs:
             consent-manager \
             fee-distributor \
             hiroshima-ai-process-attestation \
+            midnight-verdict-bridge \
             payment-gateway \
             pipa-korea-zk-identity \
             pipeda-consent-extension \
@@ -209,6 +210,7 @@ jobs:
             consent-manager \
             fee-distributor \
             hiroshima-ai-process-attestation \
+            midnight-verdict-bridge \
             payment-gateway \
             pipa-korea-zk-identity \
             pipeda-consent-extension \
